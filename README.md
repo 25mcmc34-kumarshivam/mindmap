@@ -149,3 +149,11 @@ python markmap_to_pdf.py sample.md --svg --open
 ## License
 
 [MIT](LICENSE)
+## CLI validation checks
+
+Run `python -m unittest discover -p 'test_*.py' -v` from the project root.
+These tests exercise argument validation without installing Node, Chromium or
+optional PDF engines. GitHub Actions runs them on Python 3.10 and 3.12 for pushes
+and pull requests. They check defaults and rejection of nonfinite numeric
+options; they do not verify rendered PDF layout. Rendering still needs the
+runtime dependencies above and visual inspection of the output.
